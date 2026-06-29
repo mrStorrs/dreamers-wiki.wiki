@@ -23,4 +23,4 @@
 
 - Validation suite passes locally: install, lint, typecheck, tests, and build.
 - The live GitHub Wiki was rebuilt from a clean clone during the full smoke pass.
-- Current feature commit documented by this pass: `3c400330905e62b5bbed450a9832f603cc64b93f`.
+- Current feature commit documented by this pass: `e3857eed7066ce05036700bdc981ed664e0a5813`.
