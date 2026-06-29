@@ -1,31 +1,26 @@
 # dreamers-wiki
 
-`dreamers-wiki` is a repo-local TypeScript MCP server for keeping a GitHub Wiki aligned with repository changes.
+`dreamers-wiki` is a repo-local TypeScript MCP server for keeping a GitHub Wiki aligned with repository changes. It prepares clean workspaces, gathers repository and wiki context, plans page work, applies local edits, returns a Git diff for review, and pushes only after explicit approval.
 
-## Workflow
+## Start Here
 
-- Prepare clean project and wiki workspaces for either local repository mode or explicit `owner/repo` mode.
-- Gather repository and wiki context from Git plus existing wiki pages.
-- Plan page creation, updates, and stale-page candidates.
-- Apply local wiki edits and review the Git diff.
-- Push only after explicit approval.
+- [Getting Started](Getting-Started) - install, build, and run the repo-local workflow.
+- [Workflow Overview](Workflow-Overview) - end-to-end sequence from repository context to approved wiki push.
+- [MCP Tool Reference](MCP-Tool-Reference) - what each tool does and when harnesses call it.
+- [Architecture](Architecture) - how the TypeScript modules fit together.
+- [Maintainer Runbook](Maintainer-Runbook) - validation, smoke testing, and release habits.
 
-## Main Pages
+## Core Guarantees
 
-- [Workspace](Workspace) - target resolution, cloning, fetch, and dirty-workspace protection.
-- [Context](Context) - repository/wiki context gathering and update planning.
-- [Tools](Tools) - MCP tool surface used by harnesses.
-- [Wiki Edits](Wiki-Edits) - local edit, diff review, metadata, and approval-gated push flow.
-- [State](State) - visible `meta/state.json` and `Meta.md` metadata.
-- [Examples](Examples), [Troubleshooting](Troubleshooting), and [Release Readiness](Release-Readiness) - user-facing docs and verification notes.
+- GitHub.com only for v1.
+- Local repository mode and explicit `owner/repo` mode are both supported.
+- Wiki state is visible in `meta/state.json` and `Meta.md`.
+- Local edits and `git diff` review happen before any wiki push.
+- No wiki push happens without explicit approval.
+- Stale pages are marked by default; delete and rename actions require explicit approval.
 
-## Harnesses
+## Current v1 Status
 
-- [Codex Skill](Skill)
-- [Copilot Instructions](Copilot-Instructions)
-- [Dreamers Wiki Harness Rules](Dreamers-Wiki.Instructions)
-
-## Last Smoke Update
-
-- Commit range: `968d4336dad67dd1582000fe4cd423b34b2f8b57..81cacf9751c7636f273530fff31167f05a338958`
-- The update was generated through local diff review and pushed only after explicit approval.
+- Validation suite passes locally: install, lint, typecheck, tests, and build.
+- The live GitHub Wiki was rebuilt from a clean clone during the full smoke pass.
+- Current feature commit documented by this pass: `3c400330905e62b5bbed450a9832f603cc64b93f`.

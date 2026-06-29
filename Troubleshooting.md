@@ -1,14 +1,26 @@
 # Troubleshooting
 
-Documents recovery steps for common workflow failures.
+## `GH_AUTH_REQUIRED`
 
-## Key Points
+Run:
 
-- Covers GitHub CLI auth, missing wiki repositories, dirty wiki workspaces, invalid state, and failed pushes.
-- Emphasizes that state only advances after an approved push succeeds.
+```bash
+gh auth login --hostname github.com
+gh auth status --hostname github.com
+```
 
-## Source
+## `WIKI_UNAVAILABLE`
 
-Planned from commit range `9d6806b8843e8c9cd49f6e82f8cd460fe3d76520..81cacf9751c7636f273530fff31167f05a338958`.
+Confirm the GitHub Wiki exists and has at least one page. GitHub may not expose `.wiki.git` until the first page is saved through the web UI.
 
-Planner reason: Create documentation because docs/troubleshooting.md changed without a matching wiki page.
+## `WIKI_WORKSPACE_DIRTY`
+
+Inspect the cached wiki workspace with `git status`. Commit, stash, or discard those changes outside the workflow before retrying.
+
+## Invalid State
+
+Open `meta/state.json`, fix malformed JSON or invalid commit SHAs, and keep `Meta.md` aligned for human review.
+
+## Push Failure
+
+Fix credentials, branch/remote availability, or network issues. Re-review the local diff and rerun approval only after the final diff is acceptable.

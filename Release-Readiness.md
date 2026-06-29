@@ -1,15 +1,20 @@
 # Release Readiness
 
-Records v1 validation commands, smoke-test status, and release constraints.
+## Verified Commands
 
-## Key Points
+- `npm install`
+- `npm run lint`
+- `npm run typecheck`
+- `npm test`
+- `npm run build`
 
-- `npm install`, lint, typecheck, tests, and build passed locally.
-- The live GitHub Wiki smoke reached local diff review without changing the remote until approval.
-- v1 stays repo-local and is not published to npm.
+## Smoke Status
 
-## Source
+- Temporary local Git wiki push smoke passed during implementation.
+- Real GitHub Wiki local diff-review smoke passed.
+- The generated file-by-file smoke wiki was replaced by this curated full wiki pass.
+- This pass wiped the previous generated wiki pages from a clean clone, wrote a comprehensive project wiki, and pushes only with explicit user approval.
 
-Planned from commit range `9d6806b8843e8c9cd49f6e82f8cd460fe3d76520..81cacf9751c7636f273530fff31167f05a338958`.
+## v1 Release Scope
 
-Planner reason: Create documentation because docs/release-readiness.md changed without a matching wiki page.
+v1 is repo-local. It is not published to npm, does not include a hosted service, and does not schedule wiki updates.
