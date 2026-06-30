@@ -1,21 +1,13 @@
 # Testing And Fixtures
 
-The default automated suite avoids live GitHub dependencies.
+## Test layers
 
-## Test Areas
+Unit tests cover routing, validation, state parsing, and helper behavior. Integration tests use temporary Git repositories for workspace, diff, push, and recovery flows. Artifact tests inspect this rebuilt wiki fixture for navigation, quality, and reader workflows.
 
-| Topic | Details |
-|---|---|
-| Command runner | Command success, failure, timeout, and spawn errors. |
-| Config | Defaults, JSON parse errors, and schema validation. |
-| Workspace | Local/explicit targets, auth failures, missing repos, dirty wiki workspaces, and remote mismatches. |
-| State | Visible state parsing, validation, first-run ranges, normal ranges, and metadata writes. |
-| Context | Repository context, wiki context, planning, related pages, and stale candidates. |
-| Wiki edits | Create/update, diff review, stale actions, no-approval, approved local push, and push failure recovery. |
-| Server tools | Tool registration, handler validation, structured JSON responses, and no-approval push behavior. |
-| Harness scaffolding | Codex/Copilot files, approval gates, stale safeguards, and home-directory hygiene. |
-| Docs release | README modes, examples, troubleshooting, release readiness, and fixture references. |
+## Fixtures
 
-## Release Fixtures
+Git fixtures are created under the operating system temp directory. The committed rebuilt wiki fixture under `tests/fixtures/rebuilt-wiki` represents the expected reader-first wiki artifact and is mirrored to the ignored local wiki workspace during smoke rebuilds.
 
-Release-readiness scenarios cover first-run state, normal commit ranges, dirty wiki workspaces, missing wiki repositories, stale page candidates, and push failures.
+## Benchmarks
+
+`test-benchmarks.md` records local command timings and recommended timeouts. The timings keep local orchestration honest without becoming a CI scheduler.

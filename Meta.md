@@ -1,8 +1,10 @@
 # Wiki Metadata
 
 Repository: `mrStorrs/dreamers-wiki`
-Last processed commit: `e3857eed7066ce05036700bdc981ed664e0a5813`
-Last successful run: 2026-06-29T23:44:34.754Z
+Last processed commit: `eea9e818c7a333865b6b9e9b2b00938b745fe7d1`
+Last successful live rebuild: 2026-06-30T13:19:37.000Z
 MCP version: `0.1.0`
 
-This page summarizes the machine-readable state in `meta/state.json`.
+## Notes
+
+This metadata records the live wiki rebuild that replaced the generated source-file-shaped pages with the reader-first page set.

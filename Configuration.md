@@ -1,17 +1,13 @@
 # Configuration
 
-## Default Configuration
+## Runtime requirements
 
-Without a config file, `dreamers-wiki` uses:
+The project runs on Node.js 18 or newer and uses the user's local Git and authenticated GitHub CLI. It supports GitHub.com for v1 and does not store tokens or embed an LLM provider.
 
-- `workspaceRoot: .dreamers-wiki/workspaces`
-- `githubHost: github.com`
-- `commandTimeoutMs: 30000`
+## Workspace configuration
 
-## Optional Config File
+Ignored workspaces live under `.dreamers-wiki/`. Local repository mode reuses the current project checkout; explicit target mode prepares project and wiki clones under `.dreamers-wiki/workspaces/<owner>/<repo>/`.
 
-`dreamers-wiki.config.json` can override the workspace root and command timeout. `githubHost` remains restricted to `github.com` for v1.
+## Build configuration
 
-## Ignored Workspaces
-
-`.dreamers-wiki/`, `dist/`, `node_modules/`, and local Dreamers artifacts are ignored by Git.
+TypeScript source lives under `src/`, tests under `tests/`, and generated build output under ignored `dist/`. Validation uses `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.

@@ -1,22 +1,13 @@
 # Maintainer Runbook
 
-## Normal Development Validation
+## Before a wiki run
 
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
+Build the server, confirm GitHub CLI authentication, inspect the wiki workspace for uncommitted changes, and verify the requested repository target. If the wiki is missing, create the first page through GitHub before expecting a cloneable wiki remote.
 
-## Real Wiki Smoke
+## During a wiki run
 
-- Use a clean ignored wiki workspace.
-- Generate or draft useful project-level wiki pages rather than mirroring every changed file.
-- Run local diff review and inspect page names before push.
-- Push only after explicit approval.
-- Verify the remote wiki HEAD and visible metadata after push.
+Keep edits local until the user reviews the status summary, Git diff, and quality findings. Mark stale pages by default. Delete or rename stale pages only when the selected action is explicitly approved.
 
-## Release Notes
+## Before release
 
-Update `docs/release-readiness.md` and `test-benchmarks.md` when validation or smoke status changes.
+Run lint, typecheck, tests, build, and a temporary local wiki smoke. Record any live wiki action separately and never treat an approved local smoke as permission to push the real GitHub Wiki.

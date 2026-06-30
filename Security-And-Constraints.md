@@ -1,17 +1,13 @@
 # Security And Constraints
 
-## Security Rules
+## Provider neutrality
 
-- Use the user's authenticated `gh` CLI and local Git credentials.
-- Do not store GitHub tokens or add OAuth for v1.
-- Do not log secrets, tokens, PII, or full request/response bodies.
-- Reject unsafe wiki paths before writing files.
-- Never push wiki changes without explicit approval.
+The MCP server gathers context, validates content, applies local edits, reviews diffs, and performs approval-gated pushes. It does not embed an LLM provider and does not decide final prose by itself.
 
-## Product Constraints
+## Credential handling
 
-- GitHub.com only for launch.
-- Manual invocation only; no scheduled or CI automation for wiki updates.
-- No specific LLM provider embedded in the MCP server.
-- State is visible in wiki files, not hidden dotfiles.
-- Delete and rename of stale pages require explicit approval.
+The workflow uses the user's authenticated `gh` CLI and local Git credentials. It does not add token storage, OAuth flows, or background services for v1.
+
+## Destructive boundaries
+
+Local wipe-and-rebuild smoke uses temporary or ignored workspaces. Real GitHub Wiki deletion, real GitHub Wiki replacement, stale page deletion, stale page rename, and push all require explicit approval after the exact action or diff is known. A live replacement approval happens before live replacement changes the wiki, and push approval remains a separate reviewed-diff decision.

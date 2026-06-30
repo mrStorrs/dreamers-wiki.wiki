@@ -1,15 +1,13 @@
 # Local Edits And Diff Review
 
-Local edits are the core review boundary.
+## Applying edits
 
-## Edit Application
+`dreamers_wiki_apply_edits` requires an explicit `wikiPath`, a structured plan, and full `pageContents` coverage for every planned create or update. Missing paths, duplicates, unsafe paths, extra paths, empty pages, stub prose, fallback blocks, commit-only pages, and file-mirror page names are rejected before the wiki workspace is mutated.
 
-`dreamers_wiki_apply_edits` writes caller-provided page content into the local wiki workspace. It can create pages, update pages, and process approved stale actions.
+## Reviewing diffs
 
-## Diff Review
+`dreamers_wiki_review_diff` returns a concise status summary, Git diff text, and `qualityFindings`. Rename summaries preserve both old and new names while quality checks inspect the destination Markdown. The review output is the artifact the user approves or rejects.
 
-`dreamers_wiki_review_diff` returns both a concise status summary and a full Git diff. The user should inspect this before any push.
+## Recovery
 
-## Path Safety
-
-The edit layer rejects absolute paths and parent-directory traversal. Wiki paths must resolve inside the wiki workspace.
+If quality findings appear, fix the local Markdown and rerun review. The workflow keeps edits local, so maintainers can inspect with `git status`, `git diff`, and normal editors before approval.

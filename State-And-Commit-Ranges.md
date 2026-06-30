@@ -1,21 +1,13 @@
 # State And Commit Ranges
 
-The wiki stores state visibly so humans can inspect what the tool believes it has processed.
+## Visible state
 
-## Files
+The durable wiki state lives in `meta/state.json` and `Meta.md`. Both files record the repository, last processed commit, run time, and MCP version. Hidden wiki dotfiles are not used for durable workflow state.
 
-- `meta/state.json` is machine-readable state.
-- `Meta.md` is the human-readable companion page.
+## Commit ranges
 
-## State Fields
+The workflow uses commits since the last successful run as the default guide, then bounds the target ref to a literal commit SHA before state can advance. First-run flows can inspect the full current repository state when no stored base commit exists.
 
-| Topic | Details |
-|---|---|
-| `repository` | The `owner/repo` identifier processed by the run. |
-| `lastProcessedCommit` | The commit SHA advanced after an approved push succeeds. |
-| `lastRunAt` | The timestamp for the successful run. |
-| `mcpVersion` | The dreamers-wiki package version used for the push. |
+## Rename summaries
 
-## Commit Range Selection
-
-Commits since `lastProcessedCommit` guide planning. When state is missing, the first run can use a null base or another explicit base supplied by the caller.
+Diff review preserves rename source and destination paths for human review while using the destination Markdown for quality checks. This keeps review summaries understandable without losing the page that will actually be pushed.
